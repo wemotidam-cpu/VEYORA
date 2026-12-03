@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEYORA | Global Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>VEYORA</h1>
+      <span>The World. One Marketplace.</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#products">Products</a>
+      <a href="#categories">Categories</a>
+      <a href="#seller" id="openSellerNav">Become a Seller</a>
+      <a href="#login" id="openLoginNav">Login</a>
+      <a href="#cart" class="cart-btn" id="openCartNav">Cart (0)</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Welcome to VEYORA</h2>
+      <p>Your global shopping destination. Discover quality products from trusted sellers worldwide.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <button type="button" id="openSellerHero" class="btn-secondary">Start Selling</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="section">
+    <div class="section-header-row">
+      <h3 class="section-title">Shop by Category</h3>
+      <button type="button" id="resetFilterBtn" class="reset-filter-btn" hidden>Show All Categories</button>
+    </div>
+    <div class="category-grid">
+      <div class="category-card" data-category="Electronics">Electronics</div>
+      <div class="category-card" data-category="Fashion & Apparel">Fashion & Apparel</div>
+      <div class="category-card" data-category="Vehicles & Parts">Vehicles & Parts</div>
+      <div class="category-card" data-category="Home & Living">Home & Living</div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section id="products" class="section">
+    <div class="products-header">
+      <h3 class="section-title">Featured Products</h3>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search products, categories, or locations..."
+      />
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <!-- Slide-Out Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button type="button" id="closeCartBtn" class="close-btn" aria-label="Close Cart">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button type="button" id="checkoutBtn" class="btn-primary full-width">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Become a Seller Modal -->
+  <div id="sellerModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>List a Product on VEYORA</h3>
+        <button type="button" class="close-btn" data-close-modal="sellerModal">&times;</button>
+      </div>
+      <form id="sellerForm" class="modal-form">
+        <label>
+          Product Title
+          <input type="text" id="sellerTitle" placeholder="e.g., 4K Smart OLED TV" required />
+        </label>
+        <label>
+          Price (USD)
+          <input type="number" id="sellerPrice" step="0.01" min="1" placeholder="e.g., 450.00" required />
+        </label>
+        <label>
+          Category
+          <select id="sellerCategory" required>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion & Apparel">Fashion & Apparel</option>
+            <option value="Vehicles & Parts">Vehicles & Parts</option>
+            <option value="Home & Living">Home & Living</option>
+          </select>
+        </label>
+        <label>
+          Seller Location
+          <input type="text" id="sellerLocation" placeholder="e.g., Accra, Ghana" required />
+        </label>
+        <label>
+          Image URL (optional)
+          <input type="url" id="sellerImage" placeholder="https://..." />
+        </label>
+        <button type="submit" class="btn-primary full-width">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login / Account Modal -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Sign In to VEYORA</h3>
+        <button type="button" class="close-btn" data-close-modal="loginModal">&times;</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <label>
+          Full Name
+          <input type="text" id="userNameInput" placeholder="Enter your name" required />
+        </label>
+        <label>
+          Email Address
+          <input type="email" id="userEmailInput" placeholder="you@example.com" required />
+        </label>
+        <button type="submit" class="btn-primary full-width">Continue</button>
+        <button type="button" id="logoutBtn" class="btn-danger full-width" hidden>Sign Out</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Backdrop Overlay -->
+  <div id="globalOverlay" class="global-overlay"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 VEYORA Global Marketplace. The World. One Marketplace.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
